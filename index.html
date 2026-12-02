@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F4">
+<title>Studio Fitness · Mi plan</title>
+<style>
+:root{--cream:#FAF7F4;--white:#fff;--sand:#EAE2DC;--blush:#E5D3CE;--blushdark:#B6958C;--terra:#9E7469;--ink:#1C1917;--taupe:#7D6E6A;--sage:#6E8B74;--sagesoft:#eef4ef;--red:#a64c4c;--shadow:0 8px 24px #4b34250a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b6958c66;outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:#faf7f4ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--sand);padding:12px 16px}
+.top{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.13em;font-size:14px;line-height:1.05}.brand span{display:block}.brand em{color:var(--terra);font-style:normal}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.btn{border:1px solid var(--sand);background:var(--white);color:var(--ink);border-radius:11px;padding:8px 11px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}.btn.soft{background:#eadbd7}.btn.dark{background:var(--ink);color:white;border-color:var(--ink)}.btn.sage{background:var(--sage);color:white;border-color:var(--sage)}.btn.danger{color:var(--red)}
+main{max-width:760px;margin:auto;padding:20px 15px 90px;display:grid;gap:15px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--white);border:1px solid var(--sand);border-radius:14px;padding:5px;box-shadow:var(--shadow)}
+.tab{border:0;background:transparent;color:var(--taupe);border-radius:10px;padding:10px 8px;font-size:13px;font-weight:800;transition:.15s}
+.tab.active{background:var(--ink);color:white}
+.welcome{text-align:center;padding:4px 0 8px}.avatar{width:60px;height:60px;margin:0 auto 10px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:24px}.welcome h1{font-size:24px;font-weight:500;margin:0}.welcome p{margin:4px 0;color:var(--taupe);font-size:13px}
+.card{background:var(--white);border:1px solid var(--sand);border-radius:18px;padding:16px;box-shadow:var(--shadow)}.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);font-weight:800}.heading{font-size:22px;font-weight:800;margin:2px 0 12px}.goal{background:#eadbd7;border-radius:12px;padding:13px;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.wrap{flex-wrap:wrap}.muted{color:var(--taupe)}.small{font-size:12px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.month-title{font-size:19px;font-weight:800;text-transform:capitalize}.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;font-size:10px;color:var(--taupe);font-weight:800;padding-bottom:5px}.day{min-height:47px;border:1px solid var(--sand);background:white;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 0;color:var(--ink);font-size:12px}.day.out{opacity:.35}.day.active{background:var(--blush);border-color:var(--terra);font-weight:800}.day.today{box-shadow:inset 0 0 0 1px var(--terra)}.dot{width:6px;height:6px;border-radius:50%;background:var(--blushdark)}.dot.done{background:var(--sage)}.dots{display:flex;gap:3px;height:6px}
+.progress{height:8px;background:var(--cream);border:1px solid var(--sand);border-radius:99px;overflow:hidden;margin-top:8px}.bar{height:100%;background:var(--sage);width:0%;transition:width .2s}
+.exercise{border:1px solid var(--sand);background:white;border-radius:16px;padding:14px;margin-top:10px}.exercise.completed{border-color:#9ab09d;background:#f6faf6}.exercise h3{font-size:16px;margin:5px 0 4px}.exercise.completed h3{text-decoration:line-through;color:var(--taupe)}.tag{display:inline-block;background:#eadbd7;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}.exercise-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--sand)}.exercise-actions .btn{flex:1}.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12px}
+.empty{text-align:center;padding:28px 10px;color:var(--taupe)}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.pill-group{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pill{border:1px solid var(--sand);background:var(--cream);color:var(--ink);border-radius:11px;padding:10px 6px;font-size:12px;font-weight:800;text-align:center}.pill.active{background:var(--blush);border-color:var(--terra);color:var(--ink)}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.timer-box{border-radius:16px;padding:18px 14px;text-align:center;background:var(--cream);border:1px solid var(--sand);margin-top:12px;transition:.2s}.timer-box.work{background:var(--sagesoft);border-color:#9ab09d}.timer-box.rest{background:#f5ebe8;border-color:var(--blushdark)}.timer-phase{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--terra)}.timer-box.work .timer-phase{color:var(--sage)}.timer-clock{font-size:52px;font-weight:900;line-height:1.05;margin:6px 0;font-variant-numeric:tabular-nums}.timer-current{font-size:16px;font-weight:800;margin:6px 0 2px}.timer-tip{font-size:12px;color:var(--taupe);max-width:340px;margin:0 auto 6px}.timer-next{font-size:12px;color:var(--terra);font-weight:700}.timer-figure{width:118px;height:96px;margin:6px auto;border-radius:14px;background:var(--white);border:1px solid var(--sand);display:grid;place-items:center;padding:4px}.timer-figure svg{width:100%;height:100%}.timer-cfg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.timer-cfg label{display:grid;gap:4px;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--taupe);font-weight:800;text-align:center}.timer-cfg select{border:1px solid var(--sand);background:var(--white);border-radius:10px;padding:8px 4px;font-weight:700;text-align:center;color:var(--ink)}
+.home-item{border:1px solid var(--sand);background:var(--white);border-radius:16px;padding:12px;margin-top:10px;transition:.15s}.home-item.now{border-color:var(--sage);background:var(--sagesoft)}.home-item.done{border-color:#9ab09d;background:#f6faf6;opacity:.8}.home-item.done b{text-decoration:line-through;color:var(--taupe)}.home-item-top{display:flex;align-items:center;gap:12px}.ex-illu{width:76px;height:68px;flex-shrink:0;border-radius:12px;background:var(--cream);border:1px solid var(--sand);display:grid;place-items:center;padding:4px;cursor:pointer}.ex-illu svg{width:100%;height:100%}.ex-guide{margin-top:10px;padding-top:10px;border-top:1px dashed var(--sand);display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:12px;padding:10px}.ex-guide-illu{width:110px;height:90px;flex-shrink:0;background:var(--white);border:1px solid var(--sand);border-radius:10px;padding:4px}.ex-guide-illu svg{width:100%;height:100%}
+dialog{border:1px solid var(--sand);border-radius:18px;padding:0;width:min(92vw,480px);max-height:90vh;box-shadow:0 20px 70px #0003}dialog::backdrop{background:#1c191766;backdrop-filter:blur(3px)}.modal{padding:18px}.modal h2{margin:0 0 14px;font-size:20px}.field{display:grid;gap:5px;margin:12px 0}.field label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--taupe);font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid var(--sand);border-radius:10px;background:var(--cream);padding:11px;color:var(--ink)}.field textarea{resize:vertical}.modal-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.modal-actions>*{flex:1}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 16px;border-radius:12px;z-index:30;font-size:13px;box-shadow:var(--shadow);max-width:90%;text-align:center}.hidden{display:none!important}
+@media(min-width:600px){main{padding:26px 20px 70px}.card{padding:20px}.day{min-height:57px}.grid7{gap:8px}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest"></head>
+<body>
+<header><div class="top">
+  <div class="brand"><span>STUDIO</span><span>FITNESS <em>✿</em></span></div>
+  <div class="actions">
+    <button class="btn dark" id="btnRotateHeader" onclick="rotateAllVideos()">🔀 Nuevos vídeos</button>
+    <button class="btn soft" onclick="resetWeek()">↻ Reiniciar</button>
+    <button class="btn soft" onclick="backupDialog.showModal()">⇧ Respaldo</button>
+  </div>
+</div></header>
+<main>
+<nav class="tabs" aria-label="Secciones">
+  <button class="tab active" id="tabVideos" onclick="switchTab('videos')">📅 Plan con Vídeos</button>
+  <button class="tab" id="tabHome" onclick="switchTab('home')">⏱ Entrenamiento en Casa</button>
+</nav>
+<div id="viewVideos" style="display:grid;gap:15px">
+  <section class="welcome"><div class="avatar">✧</div><h1 id="greeting">Tu Plan Semanal</h1><p>Tu espacio para entrenar y cuidarte</p></section>
+  <section class="card"><div class="eyebrow">Esta semana · Objetivo</div><h2 class="heading">Un paso cada día</h2><div class="goal" id="goal">Mejorar la calidad del movimiento con carga moderada, desarrollando fuerza y control para un cuerpo más definido y funcional.</div><button class="btn" style="margin-top:10px" onclick="openProfileModal()">Editar título y objetivo</button></section>
+  <section class="card">
+    <div class="cal-head"><div class="row"><button class="btn" onclick="movePeriod(-1)" aria-label="Período anterior">‹</button><strong class="month-title" id="monthTitle"></strong><button class="btn" onclick="movePeriod(1)" aria-label="Período siguiente">›</button></div><div class="row"><button class="btn" onclick="goToday()">Hoy</button><select id="viewMode" class="btn" onchange="renderCalendar()"><option value="week" selected>Vista semanal</option><option value="month">Calendario del mes</option></select></div></div>
+    <div class="row wrap small muted" style="margin-bottom:10px"><span>● Rutina &nbsp; <span style="color:var(--sage)">●</span> Completado</span><strong id="weekSummary">0/0 sesiones</strong></div><div class="grid7" id="weekdays"></div><div class="grid7" id="calendar"></div>
+  </section>
+  <section class="card"><div><div class="eyebrow" id="dateLabel">Día seleccionado</div><h2 class="heading" id="dayTitle" style="margin-bottom:2px;text-transform:capitalize">—</h2><p class="muted small" id="focusText" style="margin:0">—</p></div><div style="margin-top:14px"><div class="row small"><span class="muted">Progreso del día</span><strong id="progressText">0/0 (0%)</strong></div><div class="progress"><div class="bar" id="progressBar"></div></div></div></section>
+  <section id="exerciseList"></section>
+</div>
+<div id="viewHome" class="hidden" style="display:grid;gap:15px">
+  <section class="card">
+    <div class="eyebrow">Sin vídeos · Solo mancuernas</div><h2 class="heading" style="margin-bottom:4px">Entrenamiento en casa</h2><p class="muted small" style="margin:0 0 10px">Elige el grupo muscular y entrena con el temporizador automático o a tu ritmo viendo la guía visual de cada movimiento.</p>
+    <div class="pill-group"><button class="pill active" id="focus-fullbody" onclick="setHomeFocus('fullbody')">Full Body</button><button class="pill" id="focus-upper" onclick="setHomeFocus('upper')">Tren Superior</button><button class="pill" id="focus-lower" onclick="setHomeFocus('lower')">Tren Inferior</button></div>
+    <div class="mode-switch"><button class="btn dark" id="modeTimerBtn" onclick="setHomeMode('timer')">⏱ Temporizador</button><button class="btn" id="modeManualBtn" onclick="setHomeMode('manual')">✓ Lista Manual</button></div>
+    <div id="homeTimerArea">
+      <div class="timer-cfg"><label>Trabajo<select id="cfgWork" onchange="resetTimer()"><option value="30">30 seg</option><option value="40" selected>40 seg</option><option value="45">45 seg</option><option value="50">50 seg</option></select></label><label>Descanso<select id="cfgRest" onchange="resetTimer()"><option value="10">10 seg</option><option value="15">15 seg</option><option value="20" selected>20 seg</option><option value="30">30 seg</option></select></label><label>Duración total<select id="cfgTotal" onchange="resetTimer()"><option value="10">10 min</option><option value="15">15 min</option><option value="20" selected>20 min</option><option value="25">25 min</option><option value="30">30 min</option></select></label></div>
+      <div class="timer-box" id="timerBox"><div class="timer-phase" id="timerPhase">LISTO PARA EMPEZAR</div><div class="timer-clock" id="timerClock">00:40</div><div class="timer-figure" id="timerFigure"></div><div class="timer-current" id="timerExercise">—</div><div class="timer-tip" id="timerTip">—</div><div class="timer-next" id="timerMeta">Ronda 1 de 20 · Total 20 min</div></div>
+      <div class="exercise-actions"><button class="btn dark" id="timerStartBtn" onclick="toggleTimer()">▶ Iniciar</button><button class="btn" onclick="skipTimerStep()">⏭ Siguiente</button><button class="btn" onclick="resetTimer()">↻ Reiniciar</button></div>
+    </div>
+    <div id="homeManualArea" class="hidden" style="margin-top:12px"><div class="row small"><span class="muted">Progreso manual</span><strong id="manualProgressText">0/0 completados</strong></div><div class="progress"><div class="bar" id="manualProgressBar"></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="addHomeExerciseDialog.showModal()">＋ Añadir ejercicio</button><button class="btn soft" style="flex:1" onclick="resetManualChecks()">Desmarcar todo</button></div></div>
+    <button class="btn sage" style="width:100%;margin-top:12px" onclick="logHomeWorkoutToday()">✓ Guardar sesión completada en hoy</button>
+  </section>
+  <section class="card"><div class="row"><div><div class="eyebrow">Guía visual de ejercicios</div><strong id="homeRoutineTitle" style="font-size:17px">Full Body con mancuernas</strong></div><button class="btn small" onclick="resetHomeExercises()">Restaurar lista</button></div><p class="muted small" style="margin:4px 0 8px">Toca cualquier dibujo o «Ver técnica» para ampliar la postura del ejercicio.</p><div id="homeExerciseList"></div></section>
+</div>
+</main>
+<dialog id="profileDialog"><form class="modal" method="dialog" onsubmit="saveProfile(event)"><h2>Personalizar plan</h2><div class="field"><label>Título principal</label><input id="profileGreeting" maxlength="80"></div><div class="field"><label>Objetivo semanal</label><textarea id="profileGoal" rows="3"></textarea></div><div class="modal-actions"><button type="button" class="btn" onclick="profileDialog.close()">Cancelar</button><button class="btn dark" type="submit">Guardar</button></div></form></dialog>
+<dialog id="exerciseDialog"><form class="modal" method="dialog" onsubmit="saveExercise(event)"><h2 id="exerciseModalTitle">Editar rutina</h2><input id="exerciseId" type="hidden"><div class="field"><label>Nombre de la rutina</label><input id="exerciseName" required maxlength="160" placeholder="Ej. Full Body con mancuernas"></div><div class="field"><label>Duración / series</label><input id="exerciseSets" required maxlength="80" placeholder="35 min · Mancuernas"></div><div class="field"><label>Notas</label><textarea id="exerciseNotes" rows="2" placeholder="Peso, indicaciones…"></textarea></div><div class="field"><label>Enlace de YouTube (opcional)</label><input id="exerciseUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><div class="modal-actions"><button type="button" class="btn" onclick="exerciseDialog.close()">Cancelar</button><button class="btn dark" type="submit">Guardar rutina</button></div></form></dialog>
+<dialog id="addHomeExerciseDialog"><form class="modal" method="dialog" onsubmit="saveNewHomeExercise(event)"><h2>Añadir ejercicio con mancuernas</h2><div class="field"><label>Ejercicio</label><input id="newHomeName" required maxlength="120" placeholder="Ej. Zancadas alternas con mancuernas"></div><div class="field"><label>Tipo de movimiento (para el dibujo guía)</label><select id="newHomePose"><option value="squat">Sentadilla / Piernas</option><option value="lunge">Zancada / Búlgara</option><option value="deadlift">Peso muerto / Bisagra</option><option value="bridge">Puente de glúteo en suelo</option><option value="press">Press de hombros / Thruster</option><option value="row">Remo inclinado / Espalda</option><option value="raise">Elevaciones laterales</option><option value="curl">Curl de bíceps / Brazos</option><option value="triceps">Extensión de tríceps</option><option value="plank">Plancha / Core</option></select></div><div class="field"><label>Series y repeticiones</label><input id="newHomeDetail" maxlength="80" placeholder="3 series × 12 reps · Mancuernas 4 kg"></div><div class="field"><label>Consejo de ejecución</label><input id="newHomeTip" maxlength="140" placeholder="Espalda recta, abdomen firme y movimiento controlado."></div><div class="modal-actions"><button type="button" class="btn" onclick="addHomeExerciseDialog.close()">Cancelar</button><button class="btn dark" type="submit">Añadir</button></div></form></dialog>
+<dialog id="backupDialog"><div class="modal"><h2>Respaldo y vídeos</h2><p class="muted small">Descarga una copia de seguridad o pulsa <b>Nuevos vídeos</b> para rotar entre las rutinas de fuerza y CORE.</p><div class="modal-actions"><button class="btn" onclick="exportData()">Descargar JSON</button><label class="btn soft" style="text-align:center">Importar JSON<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label></div><div class="modal-actions"><button class="btn soft" onclick="rotateAllVideos();backupDialog.close()">🔀 Nuevos vídeos</button><button class="btn dark" onclick="backupDialog.close()">Cerrar</button></div></div></dialog>
+<dialog id="confirmDialog"><div class="modal"><h2>¿Reiniciar esta semana?</h2><p class="muted">Se desmarcarán las sesiones completadas de lunes a domingo. Tus rutinas y notas se conservarán.</p><div class="modal-actions"><button class="btn" onclick="confirmDialog.close()">Cancelar</button><button class="btn dark" onclick="doReset()">Sí, reiniciar</button></div></div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const DAYS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const KEYS=['lunes','martes','miercoles','jueves','viernes','sabado','domingo'];
+const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const STORE='studio_fitness_plan_v14';
+
+function poseSVG(type){
+ const s='stroke="#1C1917" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"',db='fill="#9E7469"',ar='stroke="#6E8B74" stroke-width="2" stroke-linecap="round" fill="none"',floor='<line x1="16" y1="86" x2="104" y2="86" stroke="#EAE2DC" stroke-width="2"/>';
+ const map={
+ thruster:`<svg viewBox="0 0 120 96">${floor}<circle cx="40" cy="34" r="6" ${s}/><path d="M40 40 L40 58 L28 70 L28 84 M40 58 L52 70 L52 84" ${s}/><path d="M40 46 L28 38 M40 46 L52 38" ${s}/><rect x="22" y="34" width="10" height="4" rx="2" ${db}/><rect x="48" y="34" width="10" height="4" rx="2" ${db}/><path d="M62 52 L72 52 M69 49 L72 52 L69 55" ${ar}/><circle cx="88" cy="24" r="6" ${s}/><path d="M88 30 L88 54 L82 84 M88 54 L94 84" ${s}/><path d="M88 36 L78 14 M88 36 L98 14" ${s}/><rect x="73" y="10" width="10" height="4" rx="2" ${db}/><rect x="93" y="10" width="10" height="4" rx="2" ${db}/></svg>`,
+ squat:`<svg viewBox="0 0 120 96">${floor}<circle cx="42" cy="24" r="6" ${s}/><path d="M42 30 L42 54 L36 84 M42 54 L48 84" ${s}/><path d="M42 36 L34 44 L42 44 M42 36 L50 44 L42 44" ${s}/><rect x="36" y="42" width="12" height="5" rx="2" ${db}/><path d="M58 52 L68 52 M65 49 L68 52 L65 55" ${ar}/><circle cx="84" cy="38" r="6" ${s}/><path d="M84 44 L80 62 L68 72 L70 84 M80 62 L92 72 L90 84" ${s}/><path d="M84 48 L74 54 L82 54" ${s}/><rect x="76" y="51" width="12" height="5" rx="2" ${db}/></svg>`,
+ deadlift:`<svg viewBox="0 0 120 96">${floor}<circle cx="40" cy="24" r="6" ${s}/><path d="M40 30 L40 54 L36 84 M40 54 L44 84" ${s}/><path d="M40 36 L34 56 M40 36 L46 56" ${s}/><rect x="29" y="55" width="10" height="4" rx="2" ${db}/><rect x="41" y="55" width="10" height="4" rx="2" ${db}/><path d="M56 50 L66 50 M63 47 L66 50 L63 53" ${ar}/><circle cx="96" cy="42" r="6" ${s}/><path d="M91 45 L74 54 L76 84 M74 54 L82 84" ${s}/><path d="M88 47 L86 68" ${s}/><rect x="80" y="67" width="12" height="4" rx="2" ${db}/></svg>`,
+ row:`<svg viewBox="0 0 120 96">${floor}<circle cx="86" cy="36" r="6" ${s}/><path d="M81 40 L62 52 L56 84 M62 52 L68 84" ${s}/><path d="M76 44 L76 66" ${s}/><rect x="70" y="65" width="12" height="4" rx="2" ${db}/><path d="M46 62 L46 48 M43 51 L46 48 L49 51" ${ar}/><path d="M36 44 L24 44 L24 54" ${s}/><rect x="18" y="42" width="12" height="4" rx="2" ${db}/></svg>`,
+ lunge:`<svg viewBox="0 0 120 96">${floor}<circle cx="60" cy="28" r="6" ${s}/><path d="M60 34 L60 56" ${s}/><path d="M60 56 L42 66 L42 84 M60 56 L78 72 L90 72" ${s}/><path d="M60 40 L52 60 M60 40 L68 60" ${s}/><rect x="47" y="59" width="10" height="4" rx="2" ${db}/><rect x="63" y="59" width="10" height="4" rx="2" ${db}/><path d="M34 46 L34 60 M31 57 L34 60 L37 57" ${ar}/></svg>`,
+ plank:`<svg viewBox="0 0 120 96">${floor}<circle cx="92" cy="54" r="6" ${s}/><path d="M86 58 L54 68 L24 82" ${s}/><path d="M82 60 L82 82 M76 62 L66 54" ${s}/><rect x="76" y="80" width="11" height="4" rx="2" ${db}/><rect x="60" y="51" width="10" height="4" rx="2" ${db}/><path d="M64 44 C70 40, 76 42, 78 48" ${ar}/></svg>`,
+ press:`<svg viewBox="0 0 120 96">${floor}<circle cx="42" cy="24" r="6" ${s}/><path d="M42 30 L42 54 L36 84 M42 54 L48 84" ${s}/><path d="M42 36 L30 32 L30 24 M42 36 L54 32 L54 24" ${s}/><rect x="25" y="21" width="10" height="4" rx="2" ${db}/><rect x="49" y="21" width="10" height="4" rx="2" ${db}/><path d="M62 46 L62 24 M59 27 L62 24 L65 27" ${ar}/><circle cx="84" cy="24" r="6" ${s}/><path d="M84 30 L84 54 L78 84 M84 54 L90 84" ${s}/><path d="M84 36 L76 14 M84 36 L92 14" ${s}/><rect x="71" y="10" width="10" height="4" rx="2" ${db}/><rect x="87" y="10" width="10" height="4" rx="2" ${db}/></svg>`,
+ raise:`<svg viewBox="0 0 120 96">${floor}<circle cx="60" cy="24" r="6" ${s}/><path d="M60 30 L60 54 L54 84 M60 54 L66 84" ${s}/><path d="M60 36 L32 36 M60 36 L88 36" ${s}/><rect x="24" y="34" width="10" height="4" rx="2" ${db}/><rect x="86" y="34" width="10" height="4" rx="2" ${db}/><path d="M32 52 C28 46, 28 42, 30 39 M88 52 C92 46, 92 42, 90 39" ${ar}/></svg>`,
+ curl:`<svg viewBox="0 0 120 96">${floor}<circle cx="44" cy="24" r="6" ${s}/><path d="M44 30 L44 54 L38 84 M44 54 L50 84" ${s}/><path d="M44 36 L36 48 L36 58 M44 36 L52 48 L52 58" ${s}/><rect x="31" y="57" width="10" height="4" rx="2" ${db}/><rect x="47" y="57" width="10" height="4" rx="2" ${db}/><path d="M62 48 L70 48 M67 45 L70 48 L67 51" ${ar}/><circle cx="84" cy="24" r="6" ${s}/><path d="M84 30 L84 54 L78 84 M84 54 L90 84" ${s}/><path d="M84 36 L76 48 L74 34 M84 36 L92 48 L94 34" ${s}/><rect x="69" y="31" width="10" height="4" rx="2" ${db}/><rect x="89" y="31" width="10" height="4" rx="2" ${db}/></svg>`,
+ triceps:`<svg viewBox="0 0 120 96">${floor}<circle cx="60" cy="28" r="6" ${s}/><path d="M60 34 L60 58 L54 84 M60 58 L66 84" ${s}/><path d="M60 40 L54 18 L60 12 L66 18 L60 40" ${s}/><rect x="54" y="9" width="12" height="5" rx="2" ${db}/><path d="M44 26 L44 12 M41 15 L44 12 L47 15 M76 26 L76 12 M73 15 L76 12 L79 15" ${ar}/></svg>`,
+ bridge:`<svg viewBox="0 0 120 96">${floor}<circle cx="28" cy="78" r="6" ${s}/><path d="M34 80 L50 80 L72 58 L88 82 L96 82" ${s}/><path d="M46 80 L66 64" ${s}/><rect x="64" y="55" width="12" height="5" rx="2" ${db}/><path d="M72 48 L72 36 M69 39 L72 36 L75 39" ${ar}/></svg>`
+ };
+ return map[type]||map.squat;
+}
+
+const VIDEO_POOL={
+ fullbody:[
+  {name:'35 MIN | Full Body con Mancuernas (Rutina Completa) — Cocco Fitness',sets:'35 min · Mancuernas 3–5 kg',notes:'Fuerza, estabilidad y resistencia trabajando todo el cuerpo.',url:'https://www.youtube.com/watch?v=TAi2ppRrne0'},
+  {name:'35 MIN | Full Body con Mancuernas (No Repeat) — Cocco Fitness',sets:'35 min · Sin repetir ejercicios',notes:'Rutina completa para tonificar todo el cuerpo con mancuernas.',url:'https://www.youtube.com/watch?v=r8be4_nfxLs'},
+  {name:'30 MIN | Full Body con Mancuernas (29 Ejercicios No Repeat) — Cocco Fitness',sets:'30 min · Mancuernas 3–5 kg',notes:'Ganar fuerza, quemar calorías y definir músculos sin repetir.',url:'https://www.youtube.com/watch?v=BJ59GU1J6Zk'},
+  {name:'20 MIN | Full Body METCON con Mancuernas (No Repeat) — Cocco Fitness',sets:'20 min · METCON mancuernas',notes:'Sesión metabólica dinámica de cuerpo completo con mancuernas.',url:'https://www.youtube.com/watch?v=w7Dg2vaoqzM'},
+  {name:'20 MIN | Full Body With Weights (Dumbbell Only) — growingannanas',sets:'20 min · Solo mancuernas',notes:'Alternativa intensa de fuerza global con mancuernas.',url:'https://www.youtube.com/watch?v=Re6mj_DKKwc'}
+ ],
+ upper:[
+  {name:'30 MIN | Brazos, Espalda y Hombros (Super Sets) — Cocco Fitness',sets:'30 min · Tren superior',notes:'Superseries con mancuernas para tonificar brazos, espalda y hombros.',url:'https://www.youtube.com/watch?v=sODyVHB0oys'},
+  {name:'35 MIN | Brazos, Espalda y Abdomen con Mancuernas — Cocco Fitness',sets:'35 min · Tren superior + core',notes:'Formato No Repeat para brazos, hombros, espalda y abdomen.',url:'https://www.youtube.com/watch?v=6F5z3QqQLSk'},
+  {name:'25 MIN | Brazos, Espalda y Hombros (Doble Sets) — Cocco Fitness',sets:'25 min · Tren superior',notes:'Rutina completa de tren superior en formato doble sets.',url:'https://www.youtube.com/watch?v=g4EzXFNrtRk'},
+  {name:'30 MIN | Brazos, Espalda y Hombros (Rutina Completa) — Cocco Fitness',sets:'30 min · Tren superior',notes:'Trabajo equilibrado de tren superior con mancuernas.',url:'https://www.youtube.com/watch?v=UhNvQ4vunUQ'},
+  {name:'35 MIN | Total Upper Body Workout With Weights — growingannanas',sets:'35 min · Tren superior',notes:'Alternativa de fuerza para tren superior con mancuernas.',url:'https://www.youtube.com/watch?v=Dw5Pam67SRA'}
+ ],
+ lower:[
+  {name:'30 MIN | Tren Inferior: Piernas y Glúteos con Mancuernas — Cocco Fitness',sets:'30 min · Tren inferior',notes:'Enfoque en glúteos, cuádriceps e isquios con mancuernas.',url:'https://www.youtube.com/watch?v=O_Cn6nQFbYQ'},
+  {name:'Piernas y Glúteos con Mancuernas (Rutina No Repeat) — Cocco Fitness',sets:'30 min · Piernas y glúteos',notes:'Entrenamiento completo de tren inferior sin repetir ejercicios.',url:'https://www.youtube.com/watch?v=ccHE008qJzg'},
+  {name:'15 MIN | Piernas y Glúteos con Mancuernas — Cocco Fitness',sets:'15 min · Express mancuernas',notes:'Sesión corta e intensa enfocada en piernas y glúteos.',url:'https://www.youtube.com/watch?v=zYWl0uhs3Uw'},
+  {name:'20 MIN | Strength With Weights (Dumbbell Only) — growingannanas',sets:'20 min · Mancuernas',notes:'Alternativa de fuerza funcional con sentadillas y zancadas.',url:'https://www.youtube.com/watch?v=cM6DB0S7Dso'}
+ ],
+ core:[
+  {name:'15 MIN | Rutina de Abdomen y Core en Casa — Cocco Fitness',sets:'15 min · Abdomen y core',notes:'Trabajo de estabilidad central, transverso y control postural.',url:'https://www.youtube.com/watch?v=9G7Q8p2k4M8'},
+  {name:'20 MIN | Core & Abs Workout (No Equipment) — growingannanas',sets:'20 min · Core y estabilidad',notes:'Rutina guiada de abdomen y core sin material.',url:'https://www.youtube.com/watch?v=2pLT-olgUJs'},
+  {name:'12 MIN | Rutina de Core y Estabilidad — Cocco Fitness',sets:'12 min · Core rápido',notes:'Sesión enfocada en abdomen profundo, planchas y control lumbopélvico.',url:'https://www.youtube.com/watch?v=1919eTCoESo'}
+ ]
+};
+
+const HOME_DEFAULTS={
+ fullbody:[
+  {name:'Sentadilla + Press de hombros (Thruster)',pose:'thruster',detail:'4 × 12 reps · Controlando la bajada',tip:'Baja en sentadilla con mancuernas a los hombros y sube empujando hacia el techo.'},
+  {name:'Peso muerto rumano con mancuernas',pose:'deadlift',detail:'4 × 12 reps · Espalda recta y glúteo activo',tip:'Lleva la cadera atrás con rodillas semidobladas deslizando las pesas pegadas a las piernas.'},
+  {name:'Remo inclinado a dos manos',pose:'row',detail:'4 × 12 reps · Codos pegados al cuerpo',tip:'Inclina el torso 45° con espalda plana y tira de las mancuernas hacia la cintura.'},
+  {name:'Zancadas alternas hacia atrás',pose:'lunge',detail:'4 × 10 por pierna · Tronco estable',tip:'Da un paso largo atrás bajando la rodilla hacia el suelo manteniendo el torso erguido.'},
+  {name:'Plancha con toque de hombro / arrastre',pose:'plank',detail:'4 × 40 seg · Abdomen firme',tip:'Apoya manos sobre mancuernas, activa glúteo y abdomen sin balancear la cadera.'}
+ ],
+ upper:[
+  {name:'Press de hombros de pie con mancuernas',pose:'press',detail:'4 × 12 reps · Sin arquear lumbar',tip:'Empuja las mancuernas desde los hombros hasta extender brazos arriba sin encoger cuello.'},
+  {name:'Remo inclinado con mancuernas',pose:'row',detail:'4 × 12 reps · Aprieta escápulas',tip:'Mantén el pecho abierto y lleva los codos hacia atrás apretando la espalda.'},
+  {name:'Elevaciones laterales',pose:'raise',detail:'4 × 15 reps · Subida controlada',tip:'Sube los brazos hacia los lados hasta la altura de los hombros con codos ligeramente flexionados.'},
+  {name:'Curl de bíceps alterno',pose:'curl',detail:'4 × 12 reps · Codos fijos',tip:'Flexiona un brazo cada vez sin impulsar con la espalda y baja despacio.'},
+  {name:'Extensión de tríceps tras nuca (copa)',pose:'triceps',detail:'4 × 12 reps · Codos cerrados',tip:'Sujeta una mancuerna por encima de la cabeza, flexiona atrás y extiende hacia arriba.'}
+ ],
+ lower:[
+  {name:'Sentadilla Goblet con mancuerna al pecho',pose:'squat',detail:'4 × 15 reps · Bajada profunda',tip:'Sujeta una mancuerna pegada al pecho, abre rodillas hacia fuera y baja profundo.'},
+  {name:'Peso muerto rumano con mancuernas',pose:'deadlift',detail:'4 × 12 reps · Énfasis en isquios y glúteo',tip:'Mantén la espalda neutra, siente el estiramiento detrás del muslo y sube apretando glúteo.'},
+  {name:'Zancada estática o búlgara con mancuernas',pose:'lunge',detail:'4 × 10 por pierna · Paso amplio',tip:'Baja verticalmente cargando el peso en el talón de la pierna adelantada.'},
+  {name:'Puente de glúteo con mancuerna en cadera',pose:'bridge',detail:'4 × 15 reps · Pausa 1 seg arriba',tip:'Tumbada boca arriba, apoya la mancuerna en la pelvis y eleva la cadera apretando glúteos.'},
+  {name:'Sentadilla sumo con mancuerna',pose:'squat',detail:'4 × 15 reps · Puntas ligeramente hacia fuera',tip:'Separa los pies más ancho que los hombros y baja con el torso recto.'}
+ ]
+};
+
+const baseSchedule={
+ lunes:{focus:'Full Body con Mancuernas',pool:'fullbody',offset:0},
+ martes:{focus:'Tren superior con mancuernas',pool:'upper',offset:1},
+ miercoles:{focus:'Tren inferior con mancuernas',pool:'lower',offset:0},
+ jueves:{focus:'CORE · Abdomen y estabilidad',pool:'core',offset:0},
+ viernes:{focus:'Tren superior con mancuernas',pool:'upper',offset:2},
+ sabado:{focus:'Tren inferior con mancuernas',pool:'lower',offset:1},
+ domingo:{focus:'Descanso total',exercises:[]}
+};
+
+let state={profile:{greeting:'Tu Plan Semanal',goal:'Mejorar la calidad del movimiento con carga moderada, desarrollando fuerza y control para un cuerpo más definido y funcional.'},rotationShift:0,overrides:{},completed:{},home:{focus:'fullbody',mode:'timer',lists:clone(HOME_DEFAULTS),checked:{}}};
+let selected=new Date();selected.setHours(0,0,0,0);let shown=new Date(selected.getFullYear(),selected.getMonth(),1);let editingId=null;let openHomeGuide=null;
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function keyDate(d){return KEYS[(d.getDay()+6)%7]}
+function monday(d){let x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x}
+function weekIndex(d){return Math.floor(monday(d).getTime()/604800000)}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function rotatingRoutineFor(d){
+ let k=keyDate(d),cfg=baseSchedule[k];if(!cfg)return{focus:'',exercises:[]};
+ if(!cfg.pool)return clone({focus:cfg.focus,exercises:cfg.exercises||[]});
+ let list=VIDEO_POOL[cfg.pool]||[];
+ if(!list.length)return{focus:cfg.focus,pool:cfg.pool,exercises:[]};
+ if(k==='jueves'){
+  const idxA=Math.abs(weekIndex(d)+(state.rotationShift||0))%list.length;
+  const idxB=(idxA+1)%list.length;
+  const picks=idxA===idxB?[list[idxA]]:[list[idxA],list[idxB]];
+  return{
+   focus:cfg.focus,
+   pool:cfg.pool,
+   exercises:picks.map((v,i)=>({
+    id:`rot-${k}-${(idxA+i)%list.length}-${i}`,
+    pool:cfg.pool,
+    name:v.name,
+    sets:v.sets,
+    notes:v.notes,
+    url:v.url
+   }))
+  };
+ }
+ let idx=Math.abs(weekIndex(d)+(cfg.offset||0)+(state.rotationShift||0))%list.length,v=list[idx];
+ return{focus:cfg.focus,pool:cfg.pool,exercises:[{id:`rot-${k}-${idx}`,pool:cfg.pool,name:v.name,sets:v.sets,notes:v.notes,url:v.url}]};
+}
+function dataFor(d){
+ const k=iso(d),saved=state.overrides[k];
+ if(keyDate(d)==='jueves'&&saved?.pool&&saved.pool!=='core'){delete state.overrides[k];save();}
+ return state.overrides[k]||rotatingRoutineFor(d);
+}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('No se pudo guardar.')}}
+function load(){
+ try{
+  let raw=localStorage.getItem(STORE)||localStorage.getItem('studio_fitness_plan_v13')||localStorage.getItem('studio_fitness_plan_v12')||localStorage.getItem('studio_fitness_plan_v11')||localStorage.getItem('studio_fitness_plan_v10')||localStorage.getItem('studio_fitness_plan_v9')||localStorage.getItem('studio_fitness_plan_v8');
+  if(raw){
+   let s=JSON.parse(raw),g=(s.profile?.greeting||'').trim();if(!g||g==='Hola, Mirian!')g='Tu Plan Semanal';
+   let lists=s.home?.lists||clone(HOME_DEFAULTS);
+   ['fullbody','upper','lower'].forEach(cat=>{if(!lists[cat])lists[cat]=clone(HOME_DEFAULTS[cat]);lists[cat]=lists[cat].map((item,idx)=>({pose:item.pose||HOME_DEFAULTS[cat][idx]?.pose||'squat',tip:item.tip||HOME_DEFAULTS[cat][idx]?.tip||'Mantén el abdomen firme y realiza el movimiento de forma controlada.',...item}));});
+   let overrides=s.overrides||{};
+   Object.keys(overrides).forEach(dateStr=>{
+    const parts=dateStr.split('-').map(Number);
+    if(parts.length===3){
+     const dt=new Date(parts[0],parts[1]-1,parts[2]);
+     if(keyDate(dt)==='jueves'){
+      const exs=overrides[dateStr]?.exercises||[];
+      if(exs.length<=1||exs.some(ex=>String(ex.id||'').startsWith('rot-jueves-'))){
+       delete overrides[dateStr];
+      }
+     }
+    }
+   });
+   state={profile:{greeting:g,goal:s.profile?.goal||state.profile.goal},rotationShift:s.rotationShift||0,overrides,completed:s.completed||{},home:{focus:s.home?.focus||'fullbody',mode:s.home?.mode||'timer',lists,checked:s.home?.checked||{}}};save();
+  }
+ }catch(e){console.warn('No se pudo cargar el respaldo local',e)}
+}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.add('hidden'),2600)}
+function done(d,id){return !!state.completed[iso(d)]?.[id]}
+function yt(url){let m=(url||'').match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);return m?m[1]:null}
+function switchTab(tab){const isVideos=tab==='videos';document.getElementById('viewVideos').classList.toggle('hidden',!isVideos);document.getElementById('viewHome').classList.toggle('hidden',isVideos);document.getElementById('tabVideos').classList.toggle('active',isVideos);document.getElementById('tabHome').classList.toggle('active',!isVideos);document.getElementById('btnRotateHeader').classList.toggle('hidden',!isVideos);if(!isVideos)renderHome();}
+function render(){document.getElementById('greeting').textContent=state.profile.greeting;document.getElementById('goal').textContent=state.profile.goal;document.getElementById('dayTitle').textContent=DAYS[(selected.getDay()+6)%7]+', '+selected.getDate()+' '+MONTHS[selected.getMonth()].slice(0,3);document.getElementById('dateLabel').textContent=iso(selected);let d=dataFor(selected);document.getElementById('focusText').textContent=d.focus||'Sin enfoque definido';renderCalendar();renderExercises();renderHome();}
+function weekRangeLabel(start){const end=new Date(start);end.setDate(end.getDate()+6);if(start.getMonth()===end.getMonth())return `Semana del ${start.getDate()} al ${end.getDate()} ${MONTHS[start.getMonth()]} ${start.getFullYear()}`;return `Semana del ${start.getDate()} ${MONTHS[start.getMonth()].slice(0,3)} al ${end.getDate()} ${MONTHS[end.getMonth()].slice(0,3)} ${end.getFullYear()}`;}
+function renderCalendar(){
+ const cal=document.getElementById('calendar'),wd=document.getElementById('weekdays');cal.innerHTML='';wd.innerHTML='';['L','M','X','J','V','S','D'].forEach(x=>wd.innerHTML+=`<div class="weekday">${x}</div>`);
+ const mode=document.getElementById('viewMode').value;let start,end;
+ if(mode==='week'){start=monday(selected);end=new Date(start);end.setDate(end.getDate()+6);document.getElementById('monthTitle').textContent=weekRangeLabel(start)}
+ else{let first=new Date(shown.getFullYear(),shown.getMonth(),1);start=monday(first);let last=new Date(shown.getFullYear(),shown.getMonth()+1,0);end=monday(last);end.setDate(end.getDate()+6);document.getElementById('monthTitle').textContent=MONTHS[shown.getMonth()]+' '+shown.getFullYear()}
+ let total=0,complete=0;for(let cur=new Date(start);cur<=end;cur.setDate(cur.getDate()+1)){let x=new Date(cur),data=dataFor(x),n=data.exercises.length,c=data.exercises.filter(e=>done(x,e.id)).length;total+=n;complete+=c;let b=document.createElement('button');b.className='day'+(x.getMonth()!==shown.getMonth()&&mode==='month'?' out':'')+(iso(x)===iso(selected)?' active':'')+(iso(x)===iso(new Date())?' today':'');b.setAttribute('aria-label',iso(x));b.innerHTML=`<span>${x.getDate()}</span><span class="dots">${n?`<i class="dot ${c===n?'done':''}"></i>`:''}</span>`;b.onclick=()=>{selected=x;shown=new Date(x.getFullYear(),x.getMonth(),1);window.openVideo=undefined;render()};cal.appendChild(b)}
+ document.getElementById('weekSummary').textContent=`${complete}/${total} sesiones en ${mode==='week'?'la semana':'el mes'}`;
+}
+function renderExercises(){
+ let box=document.getElementById('exerciseList'),d=dataFor(selected),arr=d.exercises||[],n=arr.length,c=arr.filter(e=>done(selected,e.id)).length,p=n?Math.round(c/n*100):0;
+ document.getElementById('progressText').textContent=`${c}/${n} completados (${p}%)`;document.getElementById('progressBar').style.width=p+'%';
+ if(!n){box.innerHTML='<div class="card empty"><b>Día de descanso ✿</b>Hoy toca recuperar energía.</div>';return}
+ box.innerHTML=arr.map(e=>{let isDone=done(selected,e.id),id=yt(e.url),isOpen=window.openVideo===undefined?true:window.openVideo===e.id;return `<article class="exercise ${isDone?'completed':''}"><span class="tag">${esc(e.sets)}</span><h3>${esc(e.name)}</h3>${e.notes?`<p class="muted small">${esc(e.notes)}</p>`:''}<div class="exercise-actions"><button class="btn ${isDone?'soft':''}" onclick="toggleDone('${e.id}')">${isDone?'✓ Completado':'○ Marcar completado'}</button><button class="btn" onclick="editExercise('${e.id}')">Editar</button><button class="btn danger" onclick="deleteExercise('${e.id}')">Eliminar</button></div>${id?`<div class="exercise-actions"><button class="btn soft" onclick="toggleEmbed('${e.id}')">${isOpen?'✕ Ocultar vídeo':'▶ Ver vídeo'}</button><button class="btn" onclick="shuffleVideo('${e.id}')">🔀 Cambiar vídeo</button><a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">YouTube ↗</a></div>${isOpen?`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(e.name)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:''}`:''}</article>`}).join('');
+}
+function ensureOverride(){let k=iso(selected);if(!state.overrides[k])state.overrides[k]=clone(dataFor(selected));return state.overrides[k]}
+function shuffleVideo(id){let d=ensureOverride(),ex=d.exercises.find(x=>x.id===id);if(!ex)return;let poolName=ex.pool||d.pool||baseSchedule[keyDate(selected)]?.pool||'fullbody',pool=VIDEO_POOL[poolName]||VIDEO_POOL.fullbody,curIdx=pool.findIndex(v=>v.url===ex.url),next=pool[(curIdx+1)%pool.length];ex.name=next.name;ex.sets=next.sets;ex.notes=next.notes;ex.url=next.url;ex.pool=poolName;window.openVideo=undefined;save();render();toast('Vídeo cambiado por otra rutina');}
+function rotateAllVideos(){state.rotationShift=(state.rotationShift||0)+1;let s=monday(selected);for(let i=0;i<7;i++){delete state.overrides[iso(s)];s.setDate(s.getDate()+1)}window.openVideo=undefined;save();render();toast('Vídeos de fuerza y CORE actualizados');}
+function toggleDone(id){let k=iso(selected);state.completed[k] ||= {};if(state.completed[k][id])delete state.completed[k][id];else state.completed[k][id]=true;save();render();toast('Progreso actualizado')}
+function movePeriod(n){const mode=document.getElementById('viewMode').value;if(mode==='week'){selected=new Date(selected.getFullYear(),selected.getMonth(),selected.getDate()+(n*7));shown=new Date(selected.getFullYear(),selected.getMonth(),1)}else{shown=new Date(shown.getFullYear(),shown.getMonth()+n,1)}window.openVideo=undefined;render()}
+function goToday(){selected=new Date();selected.setHours(0,0,0,0);shown=new Date(selected.getFullYear(),selected.getMonth(),1);window.openVideo=undefined;render()}
+function openProfileModal(){document.getElementById('profileGreeting').value=state.profile.greeting;document.getElementById('profileGoal').value=state.profile.goal;profileDialog.showModal()}
+function saveProfile(e){e.preventDefault();state.profile.greeting=document.getElementById('profileGreeting').value.trim()||'Tu Plan Semanal';state.profile.goal=document.getElementById('profileGoal').value.trim()||'Tu objetivo es cuidarte y avanzar poco a poco.';save();profileDialog.close();render()}
+function prepareExercise(id=null){editingId=id;let ex=id?dataFor(selected).exercises.find(x=>x.id===id):null;exerciseModalTitle.textContent=ex?'Editar rutina':'Añadir rutina';exerciseId.value=ex?.id||'';exerciseName.value=ex?.name||'';exerciseSets.value=ex?.sets||'';exerciseNotes.value=ex?.notes||'';exerciseUrl.value=ex?.url||''}
+function editExercise(id){prepareExercise(id);exerciseDialog.showModal()}
+function saveExercise(e){e.preventDefault();let d=ensureOverride(),obj={id:editingId||'ex-'+Date.now(),name:exerciseName.value.trim(),sets:exerciseSets.value.trim(),notes:exerciseNotes.value.trim(),url:exerciseUrl.value.trim()};if(editingId){let i=d.exercises.findIndex(x=>x.id===editingId);if(i>=0)d.exercises[i]={...d.exercises[i],...obj}}else d.exercises.push(obj);save();exerciseDialog.close();render();toast('Rutina guardada')}
+function deleteExercise(id){if(!confirm('¿Eliminar esta rutina de este día?'))return;let d=ensureOverride();d.exercises=d.exercises.filter(x=>x.id!==id);if(state.completed[iso(selected)])delete state.completed[iso(selected)][id];save();render();toast('Rutina eliminada')}
+function toggleEmbed(id){let currentOpen=window.openVideo===undefined?true:window.openVideo===id;window.openVideo=currentOpen?null:id;renderExercises()}
+function resetWeek(){confirmDialog.showModal()}
+function doReset(){let s=monday(selected);for(let i=0;i<7;i++){delete state.completed[iso(s)];s.setDate(s.getDate()+1)}save();confirmDialog.close();render();toast('Semana reiniciada')}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studio-fitness-respaldo-'+iso(new Date())+'.json';a.click();URL.revokeObjectURL(url);toast('Copia descargada')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.profile)throw Error();if(!confirm('Esto reemplazará el plan y progreso actual. ¿Continuar?'))return;state={profile:x.profile,rotationShift:x.rotationShift||0,overrides:x.overrides||{},completed:x.completed||{},home:x.home||state.home};save();render();backupDialog.close();toast('Respaldo restaurado')}catch(err){alert('El archivo no parece un respaldo válido de Studio Fitness.')}e.target.value=''};r.readAsText(f)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+let timer={running:false,phase:'idle',round:1,secLeft:40,interval:null};
+function beep(freq=740,dur=0.14){try{const ctx=new(window.AudioContext||window.webkitAudioContext)(),osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=freq;osc.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0.15,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);osc.start();osc.stop(ctx.currentTime+dur)}catch(e){}}
+function setHomeFocus(f){state.home.focus=f;openHomeGuide=null;save();resetTimer();renderHome()}
+function setHomeMode(m){state.home.mode=m;save();renderHome()}
+function homeConfig(){const work=parseInt(document.getElementById('cfgWork').value,10)||40,rest=parseInt(document.getElementById('cfgRest').value,10)||20,totalMin=parseInt(document.getElementById('cfgTotal').value,10)||20,rounds=Math.max(1,Math.round((totalMin*60)/(work+rest)));return{work,rest,totalMin,rounds}}
+function resetTimer(){clearInterval(timer.interval);const cfg=homeConfig();timer={running:false,phase:'idle',round:1,secLeft:cfg.work,interval:null};updateTimerUI()}
+function toggleTimer(){if(timer.running){clearInterval(timer.interval);timer.running=false;updateTimerUI();return}if(timer.phase==='idle'||timer.phase==='done'){const cfg=homeConfig();timer.phase='work';timer.round=1;timer.secLeft=cfg.work;beep(880,0.2)}timer.running=true;updateTimerUI();timer.interval=setInterval(tickTimer,1000)}
+function tickTimer(){const cfg=homeConfig();if(timer.secLeft>1){timer.secLeft--;if(timer.secLeft<=3)beep(520,0.1);updateTimerUI();return}if(timer.phase==='work'){if(timer.round>=cfg.rounds){clearInterval(timer.interval);timer.running=false;timer.phase='done';timer.secLeft=0;beep(980,0.35);updateTimerUI();logHomeWorkoutToday();return}timer.phase='rest';timer.secLeft=cfg.rest;beep(440,0.22)}else{timer.round++;timer.phase='work';timer.secLeft=cfg.work;beep(880,0.22)}updateTimerUI()}
+function skipTimerStep(){const cfg=homeConfig();if(timer.phase==='idle'){timer.phase='work';timer.round=1;timer.secLeft=cfg.work}else if(timer.phase==='work'){if(timer.round>=cfg.rounds){resetTimer();return}timer.phase='rest';timer.secLeft=cfg.rest}else{timer.round++;timer.phase='work';timer.secLeft=cfg.work}updateTimerUI()}
+function updateTimerUI(){
+ const cfg=homeConfig(),list=state.home.lists[state.home.focus]||[],curIdx=list.length?(timer.round-1)%list.length:0,nextIdx=list.length?timer.round%list.length:0,curObj=list[curIdx]||{name:'Ejercicio con mancuernas',pose:'squat',tip:''},nextObj=list[nextIdx]||{name:'—',pose:'squat',tip:''};
+ const box=document.getElementById('timerBox'),phaseEl=document.getElementById('timerPhase'),clockEl=document.getElementById('timerClock'),figEl=document.getElementById('timerFigure'),exEl=document.getElementById('timerExercise'),tipEl=document.getElementById('timerTip'),metaEl=document.getElementById('timerMeta'),btnEl=document.getElementById('timerStartBtn');
+ box.classList.remove('work','rest');
+ if(timer.phase==='work'){box.classList.add('work');phaseEl.textContent=`TRABAJO · ${cfg.work}S`;figEl.innerHTML=poseSVG(curObj.pose);exEl.textContent=curObj.name;tipEl.textContent=curObj.tip||''}
+ else if(timer.phase==='rest'){box.classList.add('rest');phaseEl.textContent=`DESCANSO · ${cfg.rest}S`;figEl.innerHTML=poseSVG(nextObj.pose);exEl.textContent=`Prepara: ${nextObj.name}`;tipEl.textContent=nextObj.tip||''}
+ else if(timer.phase==='done'){box.classList.add('work');phaseEl.textContent='¡ENTRENAMIENTO COMPLETADO! ✿';figEl.innerHTML=poseSVG('press');exEl.textContent='Sesión registrada en tu calendario';tipEl.textContent=''}
+ else{phaseEl.textContent='LISTO PARA EMPEZAR';figEl.innerHTML=poseSVG(curObj.pose);exEl.textContent=curObj.name;tipEl.textContent=curObj.tip||''}
+ const m=String(Math.floor(timer.secLeft/60)).padStart(2,'0'),s=String(timer.secLeft%60).padStart(2,'0');clockEl.textContent=`${m}:${s}`;metaEl.textContent=`Ronda ${timer.round} de ${cfg.rounds} · Total ${cfg.totalMin} min`;btnEl.textContent=timer.running?'⏸ Pausar':'▶ Iniciar';renderHomeList();
+}
+function toggleHomeGuide(i){openHomeGuide=(openHomeGuide===i)?null:i;renderHomeList()}
+function renderHome(){
+ const f=state.home.focus||'fullbody',m=state.home.mode||'timer';['fullbody','upper','lower'].forEach(k=>document.getElementById('focus-'+k).classList.toggle('active',k===f));document.getElementById('modeTimerBtn').className=m==='timer'?'btn dark':'btn';document.getElementById('modeManualBtn').className=m==='manual'?'btn dark':'btn';document.getElementById('homeTimerArea').classList.toggle('hidden',m!=='timer');document.getElementById('homeManualArea').classList.toggle('hidden',m!=='manual');const titles={fullbody:'Full Body con mancuernas',upper:'Tren Superior con mancuernas',lower:'Tren Inferior con mancuernas'};document.getElementById('homeRoutineTitle').textContent=titles[f];updateTimerUI();
+}
+function renderHomeList(){
+ const f=state.home.focus||'fullbody',m=state.home.mode||'timer',list=state.home.lists[f]||[],checks=state.home.checked[f]||{},activeIdx=list.length?(timer.round-1)%list.length:-1;let doneCount=0;list.forEach((_,i)=>{if(checks[i])doneCount++});const pct=list.length?Math.round((doneCount/list.length)*100):0;document.getElementById('manualProgressText').textContent=`${doneCount}/${list.length} completados (${pct}%)`;document.getElementById('manualProgressBar').style.width=pct+'%';
+ const box=document.getElementById('homeExerciseList');box.innerHTML=list.map((item,i)=>{const isNow=m==='timer'&&timer.phase!=='idle'&&timer.phase!=='done'&&i===activeIdx,isDone=m==='manual'&&!!checks[i],isGuideOpen=openHomeGuide===i;return `<div class="home-item ${isNow?'now':''} ${isDone?'done':''}"><div class="home-item-top"><div class="ex-illu" onclick="toggleHomeGuide(${i})" title="Ver postura">${poseSVG(item.pose)}</div><div style="flex:1;min-width:0"><b>${i+1}. ${esc(item.name)}</b><div class="muted small">${esc(item.detail||'40s trabajo / 20s descanso')}</div><button class="btn" style="margin-top:6px;padding:4px 8px;font-size:11px" onclick="toggleHomeGuide(${i})">${isGuideOpen?'Ocultar postura':'👁 Ver técnica'}</button></div><div style="display:flex;flex-direction:column;gap:6px">${m==='manual'?`<button class="btn ${isDone?'soft':''}" onclick="toggleHomeCheck(${i})">${isDone?'✓':'○'}</button>`:''}<button class="btn danger" onclick="deleteHomeExercise(${i})" aria-label="Eliminar">✕</button></div></div>${isGuideOpen?`<div class="ex-guide"><div class="ex-guide-illu">${poseSVG(item.pose)}</div><div class="small"><strong style="display:block;margin-bottom:3px;color:var(--terra)">Cómo hacerlo:</strong><span>${esc(item.tip||'Mantén la espalda recta, el abdomen activado y controla tanto la subida como la bajada.')}</span></div></div>`:''}</div>`}).join('');
+}
+function toggleHomeCheck(i){const f=state.home.focus;state.home.checked[f] ||= {};state.home.checked[f][i]=!state.home.checked[f][i];save();renderHomeList()}
+function resetManualChecks(){state.home.checked[state.home.focus]={};save();renderHomeList();toast('Lista reiniciada')}
+function saveNewHomeExercise(e){e.preventDefault();const f=state.home.focus;state.home.lists[f].push({name:newHomeName.value.trim(),pose:newHomePose.value||'squat',detail:newHomeDetail.value.trim()||'Mancuernas · 40s / 20s',tip:newHomeTip.value.trim()||'Mantén el abdomen firme y realiza el movimiento de forma controlada.'});newHomeName.value='';newHomeDetail.value='';newHomeTip.value='';save();addHomeExerciseDialog.close();renderHomeList();toast('Ejercicio añadido')}
+function deleteHomeExercise(i){const f=state.home.focus;state.home.lists[f].splice(i,1);delete state.home.checked[f];openHomeGuide=null;save();resetTimer();renderHomeList()}
+function resetHomeExercises(){const f=state.home.focus;state.home.lists[f]=clone(HOME_DEFAULTS[f]);state.home.checked[f]={};openHomeGuide=null;save();resetTimer();renderHomeList();toast('Ejercicios restaurados')}
+function logHomeWorkoutToday(){
+ const today=new Date();today.setHours(0,0,0,0);selected=today;shown=new Date(today.getFullYear(),today.getMonth(),1);const k=iso(today),cfg=homeConfig(),names={fullbody:'Full Body en casa',upper:'Tren Superior en casa',lower:'Tren Inferior en casa'},d=ensureOverride(),id='home-'+Date.now();
+ d.exercises.push({id,name:`${cfg.totalMin} MIN | ${names[state.home.focus]} (Mancuernas)`,sets:`${cfg.work}s trabajo / ${cfg.rest}s descanso`,notes:'Entrenamiento en casa completado desde el temporizador/lista manual.',url:''});state.completed[k] ||= {};state.completed[k][id]=true;save();render();toast('¡Sesión guardada y marcada hoy en tu calendario! ✿');
+}
+load();render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.update())});navigator.serviceWorker.register('./sw.js?v=14')}
+</script>
+</body></html>
